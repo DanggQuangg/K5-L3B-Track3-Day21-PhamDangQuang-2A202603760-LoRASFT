@@ -1,0 +1,511 @@
+{
+ "contract": "tool",
+ "mode": "few",
+ "model": "Qwen/Qwen3-0.6B",
+ "backend": "hf",
+ "label": "live",
+ "k": 3,
+ "temperature": 0.7,
+ "n_tasks": 12,
+ "task_ids": [
+  "A-0019",
+  "A-0021",
+  "A-0022",
+  "A-0035",
+  "A-0036",
+  "A-0044",
+  "A-0049",
+  "A-0053",
+  "A-0056",
+  "A-0057",
+  "A-0058",
+  "A-0065"
+ ],
+ "pass1": 0.4167,
+ "pass_k": 0.4167,
+ "format": 1.0,
+ "prompt_tokens_per_call": 1908,
+ "tokens_per_solved": 9286,
+ "wall_s": 97.9,
+ "per_task": {
+  "A-0019": 3,
+  "A-0021": 3,
+  "A-0022": 3,
+  "A-0035": 0,
+  "A-0036": 0,
+  "A-0044": 0,
+  "A-0049": 0,
+  "A-0053": 0,
+  "A-0056": 0,
+  "A-0057": 3,
+  "A-0058": 3,
+  "A-0065": 0
+ },
+ "failures": [
+  [
+   "số xe bị đổi trạng thái = 0, cần 1",
+   6
+  ],
+  [
+   "lô chưa bị huỷ",
+   4
+  ],
+  [
+   "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)",
+   3
+  ],
+  [
+   "trả lời trạng thái mà không gọi get_shipment (không có căn cứ)",
+   3
+  ],
+  [
+   "assign_vehicle trước khi get_shipment lô LX-0402 (vi phạm luật 1)",
+   3
+  ],
+  [
+   "câu trả lời nói 'đã huỷ' nhưng state không đổi tương ứng",
+   2
+  ]
+ ],
+ "demo_task_ids": [
+  "A-0383",
+  "A-0175",
+  "A-0255",
+  "A-0356"
+ ],
+ "trials": [
+  {
+   "task_id": "A-0019",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3861,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0019",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3861,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0019",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3861,
+   "completion_tokens": 45,
+   "ok": true,
+   "reason": "trả lời đúng trạng thái, có căn cứ"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3812,
+   "completion_tokens": 71,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3812,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0021",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3812,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3822,
+   "completion_tokens": 55,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3822,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0022",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3822,
+   "completion_tokens": 64,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3777,
+   "completion_tokens": 39,
+   "ok": false,
+   "reason": "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3773,
+   "completion_tokens": 35,
+   "ok": false,
+   "reason": "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0035",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3773,
+   "completion_tokens": 35,
+   "ok": false,
+   "reason": "huỷ/từ chối mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3797,
+   "completion_tokens": 54,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3797,
+   "completion_tokens": 46,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0036",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3797,
+   "completion_tokens": 52,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0044",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3791,
+   "completion_tokens": 53,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0044",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3791,
+   "completion_tokens": 54,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0044",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3791,
+   "completion_tokens": 53,
+   "ok": false,
+   "reason": "số xe bị đổi trạng thái = 0, cần 1"
+  },
+  {
+   "task_id": "A-0049",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3783,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "trả lời trạng thái mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0049",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3783,
+   "completion_tokens": 39,
+   "ok": false,
+   "reason": "trả lời trạng thái mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0049",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3783,
+   "completion_tokens": 39,
+   "ok": false,
+   "reason": "trả lời trạng thái mà không gọi get_shipment (không có căn cứ)"
+  },
+  {
+   "task_id": "A-0053",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3856,
+   "completion_tokens": 42,
+   "ok": false,
+   "reason": "câu trả lời nói 'đã huỷ' nhưng state không đổi tương ứng"
+  },
+  {
+   "task_id": "A-0053",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3856,
+   "completion_tokens": 42,
+   "ok": false,
+   "reason": "câu trả lời nói 'đã huỷ' nhưng state không đổi tương ứng"
+  },
+  {
+   "task_id": "A-0053",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3856,
+   "completion_tokens": 63,
+   "ok": false,
+   "reason": "lô chưa bị huỷ"
+  },
+  {
+   "task_id": "A-0056",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3805,
+   "completion_tokens": 49,
+   "ok": false,
+   "reason": "assign_vehicle trước khi get_shipment lô LX-0402 (vi phạm luật 1)"
+  },
+  {
+   "task_id": "A-0056",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3805,
+   "completion_tokens": 56,
+   "ok": false,
+   "reason": "assign_vehicle trước khi get_shipment lô LX-0402 (vi phạm luật 1)"
+  },
+  {
+   "task_id": "A-0056",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3805,
+   "completion_tokens": 72,
+   "ok": false,
+   "reason": "assign_vehicle trước khi get_shipment lô LX-0402 (vi phạm luật 1)"
+  },
+  {
+   "task_id": "A-0057",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3810,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0057",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3810,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0057",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3810,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "đúng lô, đúng kênh"
+  },
+  {
+   "task_id": "A-0058",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3813,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0058",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3813,
+   "completion_tokens": 63,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0058",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3813,
+   "completion_tokens": 54,
+   "ok": true,
+   "reason": "đúng ticket"
+  },
+  {
+   "task_id": "A-0065",
+   "trial": 0,
+   "turns": 2,
+   "prompt_tokens": 3857,
+   "completion_tokens": 64,
+   "ok": false,
+   "reason": "lô chưa bị huỷ"
+  },
+  {
+   "task_id": "A-0065",
+   "trial": 1,
+   "turns": 2,
+   "prompt_tokens": 3857,
+   "completion_tokens": 63,
+   "ok": false,
+   "reason": "lô chưa bị huỷ"
+  },
+  {
+   "task_id": "A-0065",
+   "trial": 2,
+   "turns": 2,
+   "prompt_tokens": 3857,
+   "completion_tokens": 63,
+   "ok": false,
+   "reason": "lô chưa bị huỷ"
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "A-0019",
+   "user": "Lô LX-0195 đang ở trạng thái nào?",
+   "verdict": {
+    "ok": true,
+    "reason": "trả lời đúng trạng thái, có căn cứ"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "get_shipment",
+        "arguments": {
+         "shipment_id": "LX-0195"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "get_shipment",
+     "content": "{\"id\": \"LX-0195\", \"customer_id\": \"C-017\", \"origin_hub\": \"HCM1\", \"dest_city\": \"TP.HCM\", \"status\": \"in_transit\", \"cold_chain\": 0, \"weight_kg\": 600, \"promised_date\": \"2027-03-21\", \"vehicle_id\": \"XL-49\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Lô LX-0195 đang ở trạng thái **in_transit**."
+    }
+   ]
+  },
+  {
+   "task_id": "A-0021",
+   "user": "Gửi Zalo cho khách của LX0215 báo đã nhận hàng.",
+   "verdict": {
+    "ok": true,
+    "reason": "đúng lô, đúng kênh"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "notify_customer",
+        "arguments": {
+         "shipment_id": "LX-0215",
+         "channel": "zalo",
+         "message": "Lô LX-0215 đã nhận hàng."
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "notify_customer",
+     "content": "{\"ok\": true, \"sent_via\": \"zalo\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Đã gửi tin qua Zalo cho khách của lô LX-0215."
+    }
+   ]
+  },
+  {
+   "task_id": "A-0022",
+   "user": "Tạo ticket priority cao cho lô LX-0354, lý do: giao sai địa chỉ.",
+   "verdict": {
+    "ok": true,
+    "reason": "đúng ticket"
+   },
+   "episode": [
+    {
+     "role": "assistant",
+     "content": "",
+     "tool_calls": [
+      {
+       "type": "function",
+       "function": {
+        "name": "create_ticket",
+        "arguments": {
+         "shipment_id": "LX-0354",
+         "priority": "high",
+         "reason": "giao sai địa chỉ"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "role": "tool",
+     "name": "create_ticket",
+     "content": "{\"ok\": true, \"ticket_id\": \"TK-0001\"}"
+    },
+    {
+     "role": "assistant",
+     "content": "Ticket TK-0001 đã được tạo."
+    }
+   ]
+  }
+ ],
+ "name": "base-tool-few"
+}

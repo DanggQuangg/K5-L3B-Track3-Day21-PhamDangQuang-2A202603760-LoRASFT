@@ -211,7 +211,7 @@ def main():
     parser.add_argument("--adapter", default="adapters/n21-lora")
     parser.add_argument("--experiments", choices=EXPERIMENTS, nargs="+", default=EXPERIMENTS)
     parser.add_argument("--limit", type=int, default=20, help="maximum dev tasks per contract for training bonuses")
-    parser.add_argument("--batch", type=int, default=16)
+    parser.add_argument("--batch", type=int, default=4, help="evaluation batch size")
     parser.add_argument("--port", type=int, default=8090)
     args = parser.parse_args()
     if min(args.limit, args.batch) < 1:

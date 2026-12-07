@@ -1,0 +1,42 @@
+{
+ "config": {
+  "model_id": "Qwen/Qwen3-0.6B",
+  "contracts": [
+   "tool"
+  ],
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "target_modules": "all-linear",
+  "lr": 0.0002,
+  "epochs": 1.0,
+  "effective_batch": 8,
+  "batch_size": null,
+  "max_length": 1536,
+  "warmup_steps": 10,
+  "seed": 21,
+  "max_rows": 32,
+  "out": "adapters/n21-lora-smoke",
+  "data": null,
+  "mask": "last"
+ },
+ "device": {
+  "device": "cuda",
+  "precision": "fp16",
+  "note": "Tesla T4: compute 7.x < 8.0 → fp16 (bf16 would be emulated)"
+ },
+ "dataset": {
+  "read": 1058,
+  "after_verdict_filter": 782,
+  "after_dedupe": 727,
+  "rows": 32,
+  "tokens": 34252,
+  "supervised_tokens": 977,
+  "supervised_share": 0.0285
+ },
+ "trainable_params": 10092544,
+ "total_params": 606142464,
+ "steps": 4,
+ "wall_s": 25.4,
+ "loss_log": []
+}

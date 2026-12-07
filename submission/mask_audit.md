@@ -1,4 +1,3 @@
-<!-- auto --> (bước 1 tự sinh file này; viết phần nhận xét của bạn ở cuối rồi xoá dòng auto)
 # Mask audit · A-0002 · decision 3/4
 
 Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
@@ -41,4 +40,4 @@ Người dùng: Lo lx-0260 bi tre, doi sang xe khac phu hop giup toi.
 
 ## Nhận xét của bạn
 
-<!-- 3–5 câu: phần nào bị loại, vì sao tool result không được tính loss, điều gì xảy ra nếu dùng mode "everything". -->
+Ở mode `decision`, loss chỉ được tính trên 37 / 1194 token (3.1%) là quyết định gọi tool cuối cùng (`<tool_call>...</tool_call><|im_end|>`), còn system prompt, lịch sử hội thoại, block `<think></think>` và toàn bộ `<tool_response>` đều bị loại (`labels = -100`). Kết quả từ `<tool_response>` không được tính loss vì đó là dữ liệu phản hồi từ thế giới/SQLite bên ngoài; tính loss lên phần này sẽ dạy model tự bịa observation thay vì chờ kết quả tool thật. Nếu dùng mode `everything`, toàn bộ 1194 / 1194 token (100%) đều mang loss, làm loãng tín hiệu học khỏi quyết định chính và khiến model học thuộc cả phần quan sát. Ngoài ra, khi render cả trajectory một lượt chỉ có 1/4 lượt giữ đúng prefix inference do Qwen3 chỉ chèn `<think>\n\n</think>\n\n` ở lượt cuối, nên cần tách mỗi quyết định thành một dòng train riêng để đảm bảo prompt inference luôn là prefix của text train.

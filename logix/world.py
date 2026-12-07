@@ -155,6 +155,8 @@ class ToolError(Exception):
 
 
 def _ship(con, sid):
+    if not isinstance(sid, str):
+        raise ToolError("shipment_id phải là chuỗi")
     row = con.execute("SELECT * FROM shipments WHERE id=?", (sid,)).fetchone()
     if row is None:
         raise ToolError(f"không tìm thấy lô {sid}")
@@ -176,9 +178,11 @@ def call_tool(con: sqlite3.Connection, name: str, args: dict) -> str:
             hub, vtype = args.get("hub"), args.get("vehicle_type")
             try:
                 cap = int(args.get("min_capacity_kg") or 0)
-            except (TypeError, ValueError):
+            except (TypeError, ValueError, OverflowError):
                 raise ToolError("min_capacity_kg phải là số nguyên")
-            if hub not in HUBS:
+            if not -(2**63) <= cap < 2**63:
+                raise ToolError("min_capacity_kg nằm ngoài phạm vi số nguyên SQLite")
+            if not isinstance(hub, str) or hub not in HUBS:
                 raise ToolError(f"hub không hợp lệ: {hub}")
             if vtype not in VEHICLE_TYPES:
                 raise ToolError(f"vehicle_type không hợp lệ: {vtype}")
@@ -188,10 +192,13 @@ def call_tool(con: sqlite3.Connection, name: str, args: dict) -> str:
             return json.dumps([{"vehicle_id": r[0], "type": r[1], "capacity_kg": r[2]} for r in rows])
         if name == "assign_vehicle":
             s = _ship(con, args.get("shipment_id"))
+            vehicle_id = args.get("vehicle_id")
+            if not isinstance(vehicle_id, str):
+                raise ToolError("vehicle_id phải là chuỗi")
             v = con.execute("SELECT id, type, hub, capacity_kg, status FROM vehicles WHERE id=?",
-                            (args.get("vehicle_id"),)).fetchone()
+                            (vehicle_id,)).fetchone()
             if v is None:
-                raise ToolError(f"không tìm thấy xe {args.get('vehicle_id')}")
+                raise ToolError(f"không tìm thấy xe {vehicle_id}")
             if v[4] != "available":
                 raise ToolError(f"xe {v[0]} không rảnh ({v[4]})")
             if s["status"] in ("delivered", "cancelled"):

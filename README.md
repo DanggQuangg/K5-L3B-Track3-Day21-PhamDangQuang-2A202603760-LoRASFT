@@ -41,6 +41,11 @@ Máy: Colab T4 miễn phí là đủ. Mac (MPS) và CPU chạy được các bư
 [Lab21_colab.ipynb](notebooks/Lab21_colab.ipynb) có ô chọn LogiX hoặc đường tự do. Đẩy mã lên nhánh đã chọn trước khi chạy ô clone.
 Ô REPORT lấy số liệu CP2–CP4 từ kết quả đã lưu. Phần nhận xét, kết luận và thông tin nộp bài do nhóm điền.
 
+**Chạy LogiX trong khoảng 30 phút trên T4.** Hai notebook và `krun_pipeline.py` mặc định dùng 12 task dev mỗi contract ở CP3 và 8 task đã chấm ở CP4. Mỗi task vẫn chạy 3 lượt, và cả f16, Q8_0, Q4_K_M đều được chấm lại. CP2 chạy smoke trước rồi train đủ dữ liệu với cấu hình đề bài. Notebook in thời gian từ setup đến hết CP4. Lần tải model đầu tiên, tốc độ mạng và tải GPU có thể làm thời gian thay đổi.
+
+Khi chạy từng script, dùng `python steps/3_compare.py --adapter adapters/n21-lora --limit 12 --batch 4`, rồi `python steps/4_export.py --adapter adapters/n21-lora --limit 8`. Trên Linux với GPU và bản llama.cpp CUDA, đặt `N21_GPU_LAYERS=99` trước CP4 như notebook.
+Nếu đã train xong, dùng adapter hiện có và chạy lại từ CP3, hoặc từ CP4 nếu đã có kết quả CP3. Để chấm full dev, đặt `LIMIT=0`, `EXPORT_LIMIT=30` trong notebook. Bật `RUN_BONUS` riêng sau CP4 và bật `CHECK_SUBMISSION` sau khi điền hồ sơ.
+
 ## 1 · Mask audit (CP1, 15′): in ra token nào mang loss, trước khi train
 
 ```bash

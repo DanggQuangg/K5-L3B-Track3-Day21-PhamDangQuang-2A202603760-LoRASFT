@@ -79,6 +79,18 @@ def test_lazy_model_scores_low_and_tokens_count_failures():
     assert r["tokens_per_solved"] is None or r["tokens_per_solved"] > 920
 
 
+def test_invalid_tool_arguments_do_not_abort_the_benchmark():
+    class InvalidShipment(ReplayBackend):
+        def chat(self, batch, contract, **kw):
+            return [parse('<tool_call>{"name":"get_shipment","arguments":{"shipment_id":["LX-0001"]}}</tool_call>')
+                    for _ in batch]
+
+    result = evaluate.run(InvalidShipment(), dev("tool", 1), "tool", k=3, progress=False)
+    assert len(result["trials"]) == 3 and result["pass_k"] == 0
+    tool_result = result["samples"][0]["episode"][1]
+    assert tool_result["role"] == "tool" and "shipment_id" in json.loads(tool_result["content"])["error"]
+
+
 def test_pass_k_is_all_trials():
     class Flaky(ReplayBackend):
         n = 0

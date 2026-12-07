@@ -1,0 +1,435 @@
+{
+ "contract": "sql",
+ "mode": "few",
+ "model": "Qwen/Qwen3-0.6B + /kaggle/working/krun_project/adapters/n21-lora",
+ "backend": "hf",
+ "label": "live",
+ "k": 3,
+ "temperature": 0.7,
+ "n_tasks": 12,
+ "task_ids": [
+  "B-0005",
+  "B-0008",
+  "B-0020",
+  "B-0026",
+  "B-0038",
+  "B-0039",
+  "B-0056",
+  "B-0069",
+  "B-0080",
+  "B-0081",
+  "B-0087",
+  "B-0091"
+ ],
+ "pass1": 0.6111,
+ "pass_k": 0.5833,
+ "format": 1.0,
+ "prompt_tokens_per_call": 470,
+ "tokens_per_solved": 837,
+ "wall_s": 36.7,
+ "per_task": {
+  "B-0005": 0,
+  "B-0008": 3,
+  "B-0020": 0,
+  "B-0026": 3,
+  "B-0038": 3,
+  "B-0039": 1,
+  "B-0056": 3,
+  "B-0069": 0,
+  "B-0080": 3,
+  "B-0081": 0,
+  "B-0087": 3,
+  "B-0091": 3
+ },
+ "failures": [
+  [
+   "kết quả lệch (30 vs 3 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (57 vs 57 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (79 vs 79 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (3 vs 3 dòng)",
+   2
+  ],
+  [
+   "kết quả lệch (0 vs 18 dòng)",
+   2
+  ],
+  [
+   "kết quả lệch (0 vs 3 dòng)",
+   1
+  ]
+ ],
+ "demo_task_ids": [
+  "B-0235",
+  "B-0254",
+  "B-0433",
+  "B-0303"
+ ],
+ "trials": [
+  {
+   "task_id": "B-0005",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 68,
+   "ok": false,
+   "reason": "kết quả lệch (3 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0005",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 68,
+   "ok": false,
+   "reason": "kết quả lệch (3 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0005",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 60,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 51,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 51,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0039",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 30,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 18 dòng)"
+  },
+  {
+   "task_id": "B-0039",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 30,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 18 dòng)"
+  },
+  {
+   "task_id": "B-0039",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0056",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 51,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0056",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 51,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0056",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0069",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 55,
+   "ok": false,
+   "reason": "kết quả lệch (57 vs 57 dòng)"
+  },
+  {
+   "task_id": "B-0069",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 50,
+   "ok": false,
+   "reason": "kết quả lệch (57 vs 57 dòng)"
+  },
+  {
+   "task_id": "B-0069",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 478,
+   "completion_tokens": 36,
+   "ok": false,
+   "reason": "kết quả lệch (57 vs 57 dòng)"
+  },
+  {
+   "task_id": "B-0080",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0080",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0080",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 49,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0081",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 476,
+   "completion_tokens": 48,
+   "ok": false,
+   "reason": "kết quả lệch (79 vs 79 dòng)"
+  },
+  {
+   "task_id": "B-0081",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 476,
+   "completion_tokens": 54,
+   "ok": false,
+   "reason": "kết quả lệch (79 vs 79 dòng)"
+  },
+  {
+   "task_id": "B-0081",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 476,
+   "completion_tokens": 34,
+   "ok": false,
+   "reason": "kết quả lệch (79 vs 79 dòng)"
+  },
+  {
+   "task_id": "B-0087",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0087",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0087",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 463,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0091",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 467,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0091",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 467,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0091",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 467,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "B-0005",
+   "user": "Những xe lạnh nào đang rảnh ở DN1 với tải trọng từ 2000 kg trở lên?",
+   "verdict": {
+    "ok": false,
+    "reason": "kết quả lệch (3 vs 3 dòng)"
+   },
+   "episode": "```sql\nSELECT vehicles.id, vehicles.type, vehicles.capacity_kg, vehicles.status\nFROM vehicles\nJOIN hubs ON vehicles.hub = hubs.code\nWHERE hubs.code = 'DN1' AND vehicles.status = 'available' AND vehicles.type = 'reefer' AND vehicles.capacity_kg >= 2000;\n```"
+  },
+  {
+   "task_id": "B-0008",
+   "user": "Top 3 khách hàng có nhiều lô nhất (tên và số lô).",
+   "verdict": {
+    "ok": true,
+    "reason": "kết quả khớp"
+   },
+   "episode": "```sql\nSELECT c.name, COUNT(s.id) AS number_of_shipments\nFROM customers c\nJOIN shipments s ON c.id = s.customer_id\nGROUP BY c.id\nORDER BY number_of_shipments DESC\nLIMIT 3;\n```"
+  },
+  {
+   "task_id": "B-0020",
+   "user": "3 khách nào gửi nhiều lô nhất? Cho tên và số lượng, giảm dần.",
+   "verdict": {
+    "ok": false,
+    "reason": "kết quả lệch (30 vs 3 dòng)"
+   },
+   "episode": "```sql\nSELECT customers.name, COUNT(shipments.id) AS quantity\nFROM customers\nJOIN shipments ON customers.id = shipments.customer_id\nGROUP BY customers.id\nORDER BY quantity DESC;\n```"
+  }
+ ],
+ "name": "adapted-sql-few",
+ "adapter": "adapters/n21-lora",
+ "adapter_origin": "student",
+ "evaluation": "live"
+}

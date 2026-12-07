@@ -101,9 +101,15 @@ def test_lookup_listing_every_status_is_rejected(world):
     assert not check_tool_episode(world, t, msgs, run_episode(world, msgs)).ok
 
 
-def test_bad_tool_argument_is_a_tool_error_not_a_crash(world):
-    out = call_tool(clone(world), "find_vehicles", {"hub": "HN", "vehicle_type": "van", "min_capacity_kg": "abc"})
-    assert "min_capacity_kg" in out
+@pytest.mark.parametrize(("name", "args", "field"), [
+    ("find_vehicles", {"hub": "HN", "vehicle_type": "van", "min_capacity_kg": "abc"}, "min_capacity_kg"),
+    ("find_vehicles", {"hub": ["HN1"], "vehicle_type": "van"}, "hub"),
+    ("find_vehicles", {"hub": "HN1", "vehicle_type": "van", "min_capacity_kg": 2**63}, "min_capacity_kg"),
+    ("assign_vehicle", {"shipment_id": "LX-0001", "vehicle_id": ["XL-01"]}, "vehicle_id"),
+])
+def test_bad_tool_argument_is_a_tool_error_not_a_crash(world, name, args, field):
+    out = json.loads(call_tool(clone(world), name, args))
+    assert field in out["error"]
 
 
 def test_sql_contract_is_exactly_one_block(world):

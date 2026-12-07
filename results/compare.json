@@ -1,0 +1,27 @@
+{
+ "trained_contract": "tool",
+ "best_base_prompt": "few",
+ "k": 3,
+ "batch_size": 4,
+ "runs": [
+  "base-tool-zero",
+  "base-tool-few",
+  "base-sql-few",
+  "adapted-tool-zero",
+  "adapted-sql-few"
+ ],
+ "pass_k": {
+  "base_best": 0.4167,
+  "adapted": 0.9167
+ },
+ "tokens_per_solved": {
+  "base_best": 9286,
+  "adapted": 2883
+ },
+ "regression": {
+  "contract": "sql",
+  "base": 0.3333,
+  "adapted": 0.5833,
+  "delta": 0.25
+ }
+}
