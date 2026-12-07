@@ -46,6 +46,10 @@ ap.add_argument("--shots", type=int, default=4, help="free track: few-shot examp
 ap.add_argument("--max-new", type=int, default=256)
 ap.add_argument("--regress", default="logix-sql", help='free track: "logix-sql" | a second benchmark | "none"')
 a = ap.parse_args()
+if a.k < 1 or a.batch < 1 or (a.limit is not None and a.limit < 1):
+    ap.error("--k, --batch and --limit must be positive")
+if not (ROOT / a.adapter / "adapter_config.json").is_file():
+    ap.error(f"missing adapter_config.json in {a.adapter}; finish CP2 or provide the recorded adapter")
 if a.bench:
     import _free_compare
     _free_compare.run(a)
@@ -96,7 +100,8 @@ reg_b = next(r for r in results if r["name"] == f"base-{other}-few")
 reg_a = next(r for r in results if r["name"] == f"adapted-{other}-few")
 assert ad["task_ids"] == best["task_ids"], "base and adapted must be scored on the same task IDs"
 verdict = {
-    "trained_contract": a.trained, "best_base_prompt": best["mode"], "k": a.k,
+    "trained_contract": a.trained, "best_base_prompt": best["mode"], "k": a.k, "batch_size": a.batch,
+    "runs": [r["name"] for r in results],
     "pass_k": {"base_best": best["pass_k"], "adapted": ad["pass_k"]},
     "tokens_per_solved": {"base_best": best["tokens_per_solved"], "adapted": ad["tokens_per_solved"]},
     "regression": {"contract": other, "base": reg_b["pass_k"], "adapted": reg_a["pass_k"],

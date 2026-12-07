@@ -147,11 +147,29 @@ def _top_failures(eps, n=6):
     return c.most_common(n)
 
 
-def save(res: dict, name: str) -> Path:
-    out = ROOT / "results" / f"{name}.json"
-    out.parent.mkdir(exist_ok=True)
+def save(res: dict, name: str, results_dir: Path = ROOT / "results") -> Path:
+    out = results_dir / f"{name}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return out
+
+
+def slice_run(run: dict, task_ids: list[str]) -> dict:
+    """Recompute trial-based metrics for an already evaluated subset of task IDs."""
+    if not task_ids or not set(task_ids) <= set(run["task_ids"]):
+        raise ValueError("the evaluation does not cover the requested task IDs")
+    if sorted(task_ids) == run["task_ids"]:
+        return run
+    ids = sorted(task_ids)
+    per_task = {task_id: run["per_task"][task_id] for task_id in ids}
+    trials = [trial for trial in run["trials"] if trial["task_id"] in per_task]
+    solved = sum(trial["ok"] for trial in trials)
+    tokens = sum(trial["prompt_tokens"] + trial["completion_tokens"] for trial in trials)
+    return {**run, "task_ids": ids, "n_tasks": len(ids), "trials": trials, "per_task": per_task,
+            "pass1": round(solved / len(trials), 4),
+            "pass_k": round(sum(n == run["k"] for n in per_task.values()) / len(ids), 4),
+            "tokens_per_solved": round(tokens / solved) if solved else None,
+            "format": None, "prompt_tokens_per_call": None}
 
 
 def table(rows: list[dict]) -> str:
@@ -159,6 +177,6 @@ def table(rows: list[dict]) -> str:
     lines = [head]
     for r in rows:
         lines.append(f"| {r.get('name', r['model'])} | {r['contract']} | {r['mode']} | {r['pass1']:.2f} | "
-                     f"{r['pass_k']:.2f} | {'—' if r.get('format') is None else format(r['format'], '.2f')} | {r['prompt_tokens_per_call']} | "
+                     f"{r['pass_k']:.2f} | {'—' if r.get('format') is None else format(r['format'], '.2f')} | {r['prompt_tokens_per_call'] or '—'} | "
                      f"{r['tokens_per_solved'] or '—'} | {r['label']} |")
     return "\n".join(lines)

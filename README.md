@@ -37,6 +37,10 @@ python -m pytest -q tests                 # 43 test, không cần GPU
 
 Máy: Colab T4 miễn phí là đủ. Mac (MPS) và CPU chạy được các bước 1, 3, 4. Train trên CPU rất chậm (≈ 5 giây/dòng), nên dùng adapter recorded.
 
+[Lab21_colab_full.ipynb](notebooks/Lab21_colab_full.ipynb) chạy đường LogiX, cả bốn bonus và hỗ trợ sao lưu Drive.
+[Lab21_colab.ipynb](notebooks/Lab21_colab.ipynb) có ô chọn LogiX hoặc đường tự do. Đẩy mã lên nhánh đã chọn trước khi chạy ô clone.
+Ô REPORT lấy số liệu CP2–CP4 từ kết quả đã lưu. Phần nhận xét, kết luận và thông tin nộp bài do nhóm điền.
+
 ## 1 · Mask audit (CP1, 15′): in ra token nào mang loss, trước khi train
 
 ```bash
@@ -178,6 +182,17 @@ Cấu trúc nộp, đặt tên repo, deadline và checklist: [SUBMISSION.md](SUB
 
 Điểm từng thí nghiệm: xem mục Bonus trong [RUBRIC.md](RUBRIC.md).
 
+Sau CP3 và CP4, chạy ô bonus LogiX trong notebook hoặc dùng các lệnh sau. Có thể chạy từng nhóm khi thời gian GPU hạn chế.
+
+```bash
+python steps/5_bonus.py --experiments sweep attention dual template
+python verify.py --bonus
+```
+
+Kết quả từng lượt và bảng so sánh nằm trong `results/bonus/`. Sweep chạy chín cấu hình và dùng lại adapter chính cho cấu hình r=16, lr=2e-4.
+Thí nghiệm attention giữ tỷ lệ α/r và chọn rank để số tham số xấp xỉ all-linear. Đối chiếu kết quả của bạn với phần so sánh các nhóm layer ở số tham số tương đương. [LoRA Without Regret](https://doi.org/10.64434/tml.20250929)
+Khi train cả tool và SQL, regression dùng bài số học tiếng Việt với đáp án xác định.
+Thí nghiệm template đánh giá lại cùng GGUF của CP4. Ghi nhận xét và dẫn bảng số liệu vào mục Bonus trong REPORT.
 
 - Micro-sweep rank × learning rate (`--r 4/16/64`, `--lr 5e-5/2e-4/5e-4`), mỗi lần đổi một thứ.
 - `--target q_proj,v_proj` (chỉ attention) với số tham số tương đương: "LoRA Without Regret" nói gì?

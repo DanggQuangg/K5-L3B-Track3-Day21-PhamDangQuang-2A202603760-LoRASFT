@@ -90,6 +90,9 @@ def run(a, tok):
            "overlap": ov, "row_shown": row["id"], "supervised_text": sup_text}
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "free_check.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    audit = {**res, "n_tokens": len(ex.input_ids), "n_supervised": ex.n_supervised,
+             "tool_results_supervised": tool_sup}
+    (ROOT / "results" / "mask_audit.json").write_text(json.dumps(audit, ensure_ascii=False, indent=1), encoding="utf-8")
 
     md = ROOT / "submission" / "mask_audit.md"
     md.parent.mkdir(exist_ok=True)

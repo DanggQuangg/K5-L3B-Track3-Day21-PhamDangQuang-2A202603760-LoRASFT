@@ -89,6 +89,7 @@ def run(a):
     verdict = {
         "track": "free", "trained_contract": "custom", "bench": a.bench, "data": train_spec, "model": a.model,
         "best_base_prompt": best["mode"], "k": a.k, "n_items": len(items), "shots": len(shots) // 2,
+        "batch_size": a.batch, "runs": [r["name"] for r in results],
         "pass_k": {"base_best": best["pass_k"], "adapted": ad["pass_k"]},
         "mean_score": {"base_best": best["mean_score"], "adapted": ad["mean_score"]},
         "tokens_per_solved": {"base_best": best["tokens_per_solved"], "adapted": ad["tokens_per_solved"]},

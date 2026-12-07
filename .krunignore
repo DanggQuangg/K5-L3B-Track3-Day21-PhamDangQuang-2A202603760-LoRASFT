@@ -1,0 +1,6 @@
+# Extra safety exclusions for KRun's 20 MB upload limit
+*.gguf
+*.pt
+*.bin
+*.safetensors
+.krun/

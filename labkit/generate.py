@@ -119,12 +119,15 @@ class ServerBackend:
     """llama-server started with --jinja so it applies the chat template stored in the GGUF."""
     name = "server"
 
-    def __init__(self, url: str = "http://127.0.0.1:8090", label: str = "gguf"):
+    def __init__(self, url: str = "http://127.0.0.1:8090", label: str = "gguf", *, send_template_kwargs: bool = True):
         self.url, self.label = url.rstrip("/"), label
+        self.send_template_kwargs = send_template_kwargs
 
     def _one(self, msgs, contract, temperature, max_new_tokens, seed, tools="auto"):
         body = {"messages": _to_openai(msgs), "temperature": temperature, "max_tokens": max_new_tokens,
-                "seed": seed, "chat_template_kwargs": prompts.chat_kwargs()}
+                "seed": seed}
+        if self.send_template_kwargs:
+            body["chat_template_kwargs"] = prompts.chat_kwargs()
         if temperature > 0:
             body.update(top_p=0.8, top_k=20)
         tools = prompts.tools_for(contract) if tools == "auto" else tools

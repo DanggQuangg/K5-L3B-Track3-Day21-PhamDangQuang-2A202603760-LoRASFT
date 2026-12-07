@@ -6,7 +6,8 @@
     python steps/1_mask_audit.py --data my.jsonl --split 0.15 --scorer json    # free track
     python steps/1_mask_audit.py --data data/custom/train.jsonl --bench my_bench.py
 
-Writes submission/mask_audit.md (your deliverable) and results/mask_audit.json.
+The decision mode writes submission/mask_audit.md and results/mask_audit.json.
+Other modes print diagnostics so they cannot overwrite the submission audit.
 Green = supervised (carries loss). Grey = context (seen, not scored). Read the grey part: the tool results
 must be in it.
 """
@@ -76,21 +77,24 @@ checks = {
 for k, v in checks.items():
     print(f"  {k}: {BOLD}{v}{END}")
 
-if a.mode == "decision":
-    assert not tool_results_supervised, "tool results must never carry loss"
-    assert sup_text.rstrip().endswith("<|im_end|>"), "the decision must end with the stop token"
-    assert align["ok"], "the inference prompt must be a prefix of the training text"
+if a.mode != "decision":
+    raise SystemExit(0)
+
+assert not tool_results_supervised, "tool results must never carry loss"
+assert sup_text.rstrip().endswith("<|im_end|>"), "the decision must end with the stop token"
+assert align["ok"], "the inference prompt must be a prefix of the training text"
 
 (ROOT / "results").mkdir(exist_ok=True)
 (ROOT / "results" / "mask_audit.json").write_text(json.dumps(
     {"task_id": traj["task_id"], "step": row["step"], "mode": a.mode, "n_tokens": len(ex.input_ids),
      "n_supervised": ex.n_supervised, "supervised_text": sup_text, "per_mode": counts,
-     "prompt_alignment_ok": align["ok"], "position_check": pos, "pool_report": report},
+     "tool_results_supervised": tool_results_supervised, "prompt_alignment_ok": align["ok"],
+     "position_check": pos, "pool_report": report},
     ensure_ascii=False, indent=1), encoding="utf-8")
 
 md = ROOT / "submission" / "mask_audit.md"
 md.parent.mkdir(exist_ok=True)
-if a.mode == "decision" and (not md.exists() or "<!-- auto -->" in md.read_text(encoding="utf-8")):
+if not md.exists() or "<!-- auto -->" in md.read_text(encoding="utf-8"):
     excluded = [t for t, s in segs if not s and t.strip()]
     md.write_text(f"""<!-- auto --> (bước 1 tự sinh file này; viết phần nhận xét của bạn ở cuối rồi xoá dòng auto)
 # Mask audit · {traj['task_id']} · decision {row['step']}/{len(rows)}

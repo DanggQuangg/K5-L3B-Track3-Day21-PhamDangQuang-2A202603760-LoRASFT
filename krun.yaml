@@ -1,0 +1,18 @@
+project:
+  name: k5-l3b-day21-lorasft
+
+runtime:
+  accelerator: t4
+  internet: true
+
+entrypoint:
+  file: krun_pipeline.py
+
+dependencies:
+  requirements: requirements.txt
+
+outputs:
+  - results/
+  - adapters/
+  - submission/
+  - out/
