@@ -4,7 +4,8 @@
 Examples:
     krun run krun_pipeline.py --dry-run
     krun run krun_pipeline.py -- --smoke
-    krun run krun_pipeline.py
+    krun run krun_pipeline.py                              # 12 dev tasks per contract and 8 export tasks
+    krun run krun_pipeline.py -- --compare-limit 0 --export-limit 30
     krun run krun_pipeline.py -- --steps 2 3 4 --r 16 --lr 2e-4
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from time import perf_counter
 
 ROOT = Path(__file__).resolve().parent
 
@@ -40,6 +42,7 @@ def print_runtime_info() -> bool:
 
 
 def main() -> None:
+    started = perf_counter()
     ap = argparse.ArgumentParser(description="KRun pipeline wrapper for Lab 21")
     ap.add_argument("--steps", nargs="+", default=["1", "2", "3", "4"], choices=["1", "2", "3", "4"])
     ap.add_argument("--skip-tests", action="store_true")
@@ -53,26 +56,35 @@ def main() -> None:
     ap.add_argument("--target", default="all-linear")
     ap.add_argument("--batch", type=int, default=None)
     ap.add_argument("--k", type=int, default=3)
-    ap.add_argument("--compare-limit", type=int, default=None)
+    ap.add_argument("--compare-limit", type=int, help="12 dev tasks per contract by default; 0 uses all tasks")
     ap.add_argument("--many", action="store_true")
-    ap.add_argument("--export-limit", type=int, default=30)
+    ap.add_argument("--export-limit", type=int, help="8 round-trip tasks per GGUF by default")
     ap.add_argument("--quants", nargs="+", default=["Q8_0", "Q4_K_M"])
     ap.add_argument("--no-template-kwargs", action="store_true")
     ap.add_argument("--keep-merged", action="store_true", help="keep out/merged HF weights after GGUF export")
     args = ap.parse_args()
+    if args.compare_limit is not None and args.compare_limit < 0:
+        ap.error("--compare-limit must be nonnegative")
+    if args.export_limit is not None and args.export_limit < 1:
+        ap.error("--export-limit must be positive")
 
     env = dict(os.environ)
     env.setdefault("PYTHONUTF8", "1")
     env.setdefault("PYTHONIOENCODING", "utf-8")
     env.setdefault("TOKENIZERS_PARALLELISM", "false")
+    # Prevent transformers 5.26+ from downloading/calling unpinned Liger Triton kernels on multi-GPU DataParallel
+    env.setdefault("USE_HUB_KERNELS", "NO")
 
     has_cuda = print_runtime_info()
     if has_cuda:
+        # Kaggle T4x2 exposes 2 GPUs; 0.6B fits on 1 T4 and DataParallel breaks PEFT/Triton on replica 1
+        env.setdefault("CUDA_VISIBLE_DEVICES", "0")
         env.setdefault("N21_GPU_LAYERS", "99")
 
-    adapter_path = args.adapter + ("-smoke" if args.smoke and args.adapter == "adapters/n21-lora" else "")
-    compare_limit = args.compare_limit if args.compare_limit is not None else (5 if args.smoke else None)
-    export_limit = 5 if args.smoke and args.export_limit == 30 else args.export_limit
+    smoke_adapter = args.adapter + "-smoke"
+    adapter_path = smoke_adapter if args.smoke else args.adapter
+    compare_limit = args.compare_limit if args.compare_limit is not None else (5 if args.smoke else 12)
+    export_limit = args.export_limit if args.export_limit is not None else (5 if args.smoke else 8)
 
     if not args.skip_tests:
         run_cmd([sys.executable, "-m", "pytest", "-q", "tests"], env)
@@ -94,9 +106,13 @@ def main() -> None:
         ]
         if args.batch is not None:
             cmd += ["--batch", str(args.batch)]
-        if args.smoke:
-            cmd.append("--smoke")
-        run_cmd(cmd, env)
+        results = ROOT / "results"
+        results.mkdir(exist_ok=True)
+        run_cmd([*cmd, "--smoke"], env)
+        shutil.copy2(ROOT / smoke_adapter / "train_meta.json", results / "smoke_meta.json")
+        if not args.smoke:
+            run_cmd(cmd, env)
+            shutil.copy2(ROOT / args.adapter / "train_meta.json", results / "train_meta.json")
 
     if "3" in args.steps:
         trained_contract = args.contracts[0]
@@ -106,7 +122,7 @@ def main() -> None:
             "--trained", trained_contract,
             "--k", str(args.k),
         ]
-        if compare_limit is not None:
+        if compare_limit:
             cmd += ["--limit", str(compare_limit)]
         if args.many:
             cmd.append("--many")
@@ -130,7 +146,7 @@ def main() -> None:
             print(f"\nRemoving intermediate merged directory {merged_dir} to keep output size small...", flush=True)
             shutil.rmtree(merged_dir, ignore_errors=True)
 
-    print("\nPipeline completed.", flush=True)
+    print(f"\nPipeline completed in {(perf_counter() - started) / 60:.1f} minutes.", flush=True)
 
 
 if __name__ == "__main__":

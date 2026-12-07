@@ -109,6 +109,13 @@ class Collator:
 
 
 def train(cfg: Config) -> dict:
+    import os
+
+    # Avoid multi-GPU nn.DataParallel (e.g. Kaggle T4x2) and unpinned hub Triton kernels that break on replica 1
+    if "CUDA_VISIBLE_DEVICES" not in os.environ and "LOCAL_RANK" not in os.environ and "RANK" not in os.environ:
+        os.environ["CUDA_VISIBLE_DEVICES"] = "0"
+    os.environ.setdefault("USE_HUB_KERNELS", "NO")
+
     import torch
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback, TrainingArguments
