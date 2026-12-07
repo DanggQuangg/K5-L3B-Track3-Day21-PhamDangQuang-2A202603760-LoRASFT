@@ -3,7 +3,7 @@
 Nhóm: Phạm Đăng Quang (cá nhân) · Máy: Kaggle Tesla T4 (CUDA fp16) · Adapter: live (tự train)
 Đường: LogiX · Model: `Qwen/Qwen3-0.6B`
 Repo: `K5-L3B-Track3-Day21-PhamDangQuang-2A202603760-LoRASFT` · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: *(chưa upload lên Google Drive / Hugging Face — file hiện lưu cục bộ ở `adapters/n21-lora` và `out/n21-{f16,Q8_0,Q4_K_M}.gguf`, cần tải lên Drive/HF và cập nhật URL vào dòng này trước khi nộp LMS)* · Công cụ AI đã dùng: Codex, Antigravity (hỗ trợ chuẩn bị notebook Colab, cấu hình KRun, sửa lỗi multi-GPU DataParallel/Triton trên Kaggle và kiểm thử)
+Link adapter / GGUF: https://drive.google.com/drive/folders/1pRt_f9UHRpEbVXytJW0rKgsL8ZJo5aVc?usp=drive_link · Công cụ AI đã dùng: Codex, Antigravity (hỗ trợ chuẩn bị notebook Colab, cấu hình KRun, sửa lỗi multi-GPU DataParallel/Triton trên Kaggle và kiểm thử)
 
 ## 1 · Mask audit
 Ở mode `decision`, chỉ 37 / 1194 token (3.1%) thuộc quyết định cuối cùng (`<tool_call>...</tool_call><|im_end|>`) được tính loss, còn system prompt, schema tool, hội thoại trước và toàn bộ `<tool_response>` đều bị mask (`-100`). Phải loại `<tool_response>` khỏi loss vì đó là phản hồi của môi trường bên ngoài chứ không phải hành động của model, đồng thời tách mỗi quyết định thành một dòng riêng để prompt lúc inference luôn là prefix của text train (`prompt_alignment_ok = true`).
